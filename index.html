@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>酒馆创作工作台 v2.4-example-tags</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23232c33'/%3E%3Cpath d='M18 42c8-1 14-7 18-22 2 12 5 19 10 22' fill='none' stroke='%23c9d3e2' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-theme="moonlight">
+  <div class="topbar">
+    <h1 class="mobile-brand">酒馆创作工作台</h1>
+  </div>
+
+  <div class="mobile-creation-nav" id="mobileCreationNav" aria-label="creation modes">
+    <button class="mobile-creation-back" id="mobileCreationBack" type="button" aria-label="back home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5 7 12l7 7"/><path d="M8 12h10"/></svg></button>
+    <div class="mobile-creation-track" id="mobileCreationTrack">
+      <button data-creation-route="chat" type="button"><span class="mobile-creation-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v10H9l-4 3z"/><path d="M8 10h8M8 13h5"/></svg></span><span>边聊边做</span></button>
+      <button data-creation-route="wizard" type="button"><span class="mobile-creation-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 20 3-8 7-7 3 3-7 7z"/><path d="m14 7 3 3M5 4l1 2M3 7l2 1"/></svg></span><span>向导生成</span></button>
+      <button data-creation-route="tags" type="button"><span class="mobile-creation-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11l5 5-9 9-7-7z"/><circle cx="11" cy="9" r="1"/></svg></span><span>标签生成</span></button>
+      <button data-creation-route="template" type="button"><span class="mobile-creation-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4M9 12h6M9 16h6"/></svg></span><span>模板填写</span></button>
+      <button data-creation-route="novel" type="button"><span class="mobile-creation-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v6h5M8 13h8M8 17h6"/></svg></span><span>小说人设</span></button>
+      <button data-creation-route="image" type="button"><span class="mobile-creation-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m5 18 5-5 3 3 2-2 4 4"/></svg></span><span>角色生图</span></button>
+    </div>
+    <button class="mobile-creation-expand" id="mobileCreationExpand" type="button" aria-label="expand creation modes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1 class="brand-title">Tavern<br>Studio<span style="font-size:13px;font-family:var(--font-cn);opacity:.65;"> v2.4-example-tags</span></h1>
+        <p class="brand-subtitle">SillyTavern 角色卡、世界书、状态栏与 MVU 创作工作台。<br>版本：v2.4-example-tags</p>
+      </div>
+
+      <nav class="nav-group" id="desktopNav"></nav>
+
+      <div class="sidebar-footer">
+        <div><span class="status-dot" id="apiDot"></span> <span id="apiStatusText">尚未配置 API</span></div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-card">
+            <div class="eyebrow">SillyTavern Creator Workbench</div>
+            <div class="hero-cn-small">SillyTavern Character Workshop</div>
+            <h1 class="hero-en-title">Make a world worth <em>talking to.</em></h1>
+            <p class="lead">从一句灵感开始，构建可直接带进酒馆的角色、世界书、状态系统与开场场景。</p>
+
+            <div class="hero-actions">
+              <button class="btn primary" data-route="chat">开始边聊边做</button>
+              <button class="btn" data-route="wizard">进入向导生成</button>
+              <button class="btn ghost" data-route="settings">配置 API</button>
+            </div>
+          </div>
+
+          <div class="glass-card stat-card home-note"><span>LOCAL FIRST</span><strong>你的创作，留在你的设备里。</strong><small>配置自己的 API 后开始生成。</small></div>
+        </div>
+
+        <div class="section-title">
+          <div>
+            <h2>创作入口</h2>
+            <p>四种方式，共用同一套完整角色卡项目结构。</p>
+          </div>
+        </div>
+
+        <div class="grid cards">
+          <div class="feature-card">
+            <div class="icon line-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h10M5 17h7"/><path d="M18 15l2 2-2 2"/></svg></div>
+            <h3>边聊边做</h3>
+            <p>整页聊天流，适合只有模糊想法、边说边整理的创作。</p>
+            <button class="btn primary" data-route="chat">进入</button>
+          </div>
+          <div class="feature-card">
+            <div class="icon line-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+            <h3>向导生成</h3>
+            <p>角色信息 → 世界书 → 状态栏/MVU → 开场白 → 导出。</p>
+            <button class="btn primary" data-route="wizard">进入</button>
+          </div>
+          <div class="feature-card">
+            <div class="icon line-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10l3 3v8l-3 3H7l-3-3V8z"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="14" r="1"/></svg></div>
+            <h3>标签生成</h3>
+            <p>分类和标签全部留空，你自己填；框架负责整理成提示词。</p>
+            <button class="btn primary" data-route="tags">进入</button>
+          </div>
+          <div class="feature-card">
+            <div class="icon line-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 8l3 3"/></svg></div>
+            <h3>模板填写</h3>
+            <p>手动填写角色卡模板，再让 AI 补全、优化或导出 JSON。</p>
+            <button class="btn primary" data-route="template">进入</button>
+          </div>
+        </div>
+        <div class="home-project-strip">
+          <div><strong id="statDrafts">0</strong><span>进行中的草稿</span></div>
+          <div><strong id="statWorks">0</strong><span>已保存作品</span></div>
+          <button class="btn" data-route="projects">进入项目中心</button>
+        </div>
+      </section>
+
+      <section class="page" id="page-chat">
+        <div class="chat-workspace">
+          <aside class="panel chat-config">
+            <div class="panel-header">
+              <div>
+                <h3>项目</h3>
+                <small>边聊边做支持角色卡、状态栏和二改。</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="field">
+                <label>项目名称</label>
+                <input class="input" id="chatProjectTitle" placeholder="例如：冷杉玫瑰角色卡" />
+              </div>
+              <div class="field">
+                <label>当前模式</label>
+                <select class="select" id="chatMode">
+                  <option value="character">角色卡创作</option>
+                  <option value="status">状态栏 / MVU</option>
+                  <option value="rewrite">导入角色卡二改</option>
+                </select>
+              </div>
+              <div class="field chat-character-mode-field" id="chatCharacterModeField">
+                <label>创作模式</label>
+                <select class="select" id="chatProjectMode">
+                  <option value="single">单人角色卡</option>
+                  <option value="duo">双人 / CP / 搭档卡</option>
+                  <option value="multi">多人群像卡</option>
+                  <option value="world">大世界 / 剧情场景卡</option>
+                </select>
+              </div>
+              <div class="field chat-status-mode-field" id="chatStatusModeField" hidden>
+                <label>状态方案</label>
+                <select class="select" id="chatStatusMode">
+                  <option value="standard">普通状态栏（正则渲染）</option>
+                  <option value="mvu">MVU 变量状态栏</option>
+                </select>
+                <div class="help">普通状态栏输出固定标记；MVU 会同时生成变量、规则和显示模板。</div>
+              </div>
+              <div class="field">
+                <label class="btn" for="chatJsonUpload">上传角色卡 JSON</label>
+                <input class="file-input" id="chatJsonUpload" type="file" accept=".json,application/json" />
+                <div class="help" id="chatUploadInfo">未上传文件。上传后 AI 会参考原设定。</div>
+              </div>
+              <div class="field">
+                <label class="btn" for="chatAppearanceUpload">上传外貌参考图</label>
+                <input class="file-input" id="chatAppearanceUpload" type="file" accept="image/*" multiple />
+                <div class="help" id="chatAppearanceInfo">未上传图片。上传后 AI 会参考外貌方向。</div>
+                <div class="chat-asset-strip" id="chatAppearanceStrip"></div>
+              </div>
+              <div class="hr"></div>
+              <button class="btn primary" style="width:100%" id="chatGenerateBtn">开始生成</button>
+              <button class="btn" style="width:100%; margin-top:10px;" id="chatSaveDraftBtn">保存草稿</button>
+              <button class="btn danger" style="width:100%; margin-top:10px;" id="chatNewTopicBtn">开启新话题</button>
+            </div>
+          </aside>
+
+          <section class="panel chat-shell">
+            <div class="panel-header">
+              <div>
+                <h2>边聊边做</h2>
+                <small>不是弹窗，整页对话。输入模糊想法也可以。</small>
+              </div>
+              <div class="compact-actions">
+                <button class="btn small" id="chatFocusBtn">专注聊天</button>
+                <span class="pill"><span class="status-dot ok"></span> 自动缓存</span>
+              </div>
+            </div>
+            <details class="chat-modebar" id="chatPromptBar">
+              <summary>快捷提示</summary>
+              <div class="chat-prompt-actions">
+                <button class="pill active" data-chat-prompt="我想做一个角色卡，但现在只有模糊想法。你先问我几个关键问题。">角色构思</button>
+                <button class="pill" data-chat-prompt="我想基于已有角色卡进行二改。请先询问我要保留和改动什么。">二改二创</button>
+                <button class="pill" data-chat-prompt="我想设计状态栏/MVU。请先问我想显示哪些状态、什么风格、是否需要隐藏变量。">状态栏/MVU</button>
+                <button class="pill" data-chat-prompt="请根据目前聊天内容提取设定，并严格按下面格式输出，不要省略字段：\n角色名：\n身份：\n关系：\n风格：\n世界观：\n状态栏：\n缺失信息：">提取设定</button>
+              </div>
+            </details>
+            <div class="chat-list" id="chatList"></div>
+            <div class="chat-inputbar">
+              <textarea class="textarea" id="chatInput" placeholder="输入你的想法。比如：我想要一个冷淡、克制、控制欲强的现代都市角色……"></textarea>
+              <button class="btn primary" id="chatSendBtn">发送</button>
+            </div>
+          </section>
+
+          <aside class="panel side-summary chat-summary-panel">
+            <div class="panel-header">
+              <div>
+                <h3>实时摘要</h3>
+                <small>随着对话推进自动整理当前角色卡进展。</small>
+              </div>
+              <span class="pill"><span class="status-dot ok"></span>实时同步</span>
+            </div>
+            <div class="panel-body">
+              <div class="summary-list" id="chatSummary"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-wizard">
+        <div class="wizard-layout">
+          <aside class="panel wizard-flow-panel">
+            <div class="panel-header">
+              <div>
+                <h3>向导流程</h3>
+                <small>每一步生成后可修改、重试、保存。</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="stepper" id="wizardSteps"></div>
+              <div class="hr"></div>
+              <button class="btn primary" style="width:100%" id="wizardGenerateBtn">生成当前步骤</button>
+              <button class="btn" style="width:100%; margin-top:10px" id="wizardSaveDraftBtn">保存草稿</button>
+              <button class="btn" style="width:100%; margin-top:10px" id="wizardSaveWorkBtn">保存为作品</button>
+            </div>
+          </aside>
+
+          <section class="panel wizard-detail-panel">
+            <div class="panel-header">
+              <div class="wizard-heading-copy">
+                <h2 id="wizardTitle">第一步：生成角色信息</h2>
+                <small id="wizardHint">输入明确设定或粗略方向，AI 会按模板生成。向导最后一步会汇总前四步并导出角色卡 JSON。</small>
+              </div>
+              <div class="wizard-header-actions">
+                <select class="select" id="wizardModeSelect">
+                  <option value="single">单人</option>
+                  <option value="duo">双人</option>
+                  <option value="multi">多人</option>
+                  <option value="world">大世界</option>
+                </select>
+                <button class="btn small primary" id="wizardExportBtn">导出</button>
+                <button class="btn small wizard-project-btn" data-route="projects">查看项目</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="wizard-editor-grid">
+              <div class="field wizard-input-field">
+                <label>用户设定 / 需求</label>
+                <textarea class="textarea" id="wizardInput" style="min-height:150px" placeholder="例如：现代都市，成年男性，表面温柔实际控制欲很强，和 user 是旧情人……"></textarea>
+              </div>
+              <div class="field wizard-output-field">
+                <label>当前步骤内容，可手动修改</label>
+                <textarea class="textarea" id="wizardOutput" style="min-height:470px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;"></textarea>
+                <div id="wizardFinalView" class="wizard-final-grid mode-hidden"></div>
+              </div>
+              </div>
+              <div class="hero-actions">
+                <button class="btn" id="wizardPrevBtn">上一步</button>
+                <button class="btn primary" id="wizardNextBtn">确认并下一步</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+
+      <section class="page" id="page-worldbook">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>世界书编辑器</h2>
+              <small>第二版新增：把世界书从“纯文本结果”变成可编辑条目。手机端会自动单列。</small>
+            </div>
+            <div class="compact-actions">
+              <button class="btn small" id="worldImportWizardBtn">从向导导入</button>
+              <button class="btn small" id="worldPasteJsonBtn">粘贴 JSON 导入</button>
+              <button class="btn small" id="worldAddEntryBtn">新增条目</button>
+              <button class="btn small primary" id="worldExportBtn">导出世界书</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="field">
+              <label>世界书名称</label>
+              <input class="input" id="worldNameInput" placeholder="例如：冷杉玫瑰世界书" />
+            </div>
+            <div class="editor-layout">
+              <aside>
+                <div class="editor-list" id="worldEntryList"></div>
+              </aside>
+              <section id="worldEntryEditor"></section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-mvu">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>MVU 编辑器</h2>
+              <small>第二版新增：专门管理状态变量、初始状态、更新规则和可见状态栏。</small>
+            </div>
+            <div class="compact-actions">
+              <button class="btn small" id="mvuImportWizardBtn">从向导导入</button>
+              <button class="btn small" id="mvuAddVarBtn">新增变量</button>
+              <button class="btn small" id="mvuAddStarterBtn">加入新手常用变量</button>
+              <button class="btn small primary" id="mvuExportBtn">导出 MVU 包</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <details class="guide-box" open>
+              <summary>新手说明：MVU 和状态栏到底是什么</summary>
+              <div class="guide-grid">
+                <div class="guide-item">
+                  <strong>普通状态栏</strong>
+                  只是让 AI 在回复末尾显示“时间、地点、情绪、好感”等信息。优点是简单，缺点是容易忘记或格式漂移。
+                </div>
+                <div class="guide-item">
+                  <strong>MVU 变量系统</strong>
+                  可以理解为“角色当前状态的数据表”。每个变量有 key、初始值、更新规则，AI 按剧情变化更新。
+                </div>
+                <div class="guide-item">
+                  <strong>隐藏状态块</strong>
+                  给 AI 看的状态数据，通常用 JSON。用户看到的是美化后的状态栏，AI 看到的是更稳定的数据结构。
+                </div>
+              </div>
+              <div class="quick-help" style="margin-top:14px">
+                <div class="quick-help-row"><strong>变量 key：</strong>建议用英文，例如 affection、location、desire。不要用空格，不要频繁改名。</div>
+                <div class="quick-help-row"><strong>显示名称：</strong>给用户看的中文名，例如“好感度”“当前位置”“占有欲”。</div>
+                <div class="quick-help-row"><strong>类型：</strong>number 是数字，text 是文字，boolean 是是/否，enum 是固定选项，object 适合复杂状态。</div>
+                <div class="quick-help-row"><strong>更新规则：</strong>写清楚什么时候增加、减少、改变。例如“亲密互动后小幅上升，争吵后下降”。</div>
+              </div>
+            </details>
+            <div class="editor-layout">
+              <aside>
+                <div class="editor-list" id="mvuVarList"></div>
+              </aside>
+              <section id="mvuVarEditor"></section>
+            </div>
+            <div class="hr"></div>
+            <div class="template-grid">
+              <div class="template-block">
+                <h3>初始状态 JSON</h3>
+                <div class="field-hint">把所有变量开局状态放在一起。新手可以先留空，或写简单 JSON。</div>
+                <textarea class="textarea mono-text" id="mvuInitialState" placeholder='例如：{"location":"未定","affection":20}'></textarea>
+              </div>
+              <div class="template-block">
+                <h3>可见状态栏模板</h3>
+                <div class="field-hint">这是玩家看到的状态栏样式。可以写成卡片、列表、诗意文字或简洁表格。</div>
+                <textarea class="textarea" id="mvuVisibleTemplate" placeholder="例如：【状态】&#10;时间：{{time}}&#10;地点：{{location}}"></textarea>
+              </div>
+              <div class="template-block">
+                <h3>隐藏状态块格式</h3>
+                <div class="field-hint">给 AI 更新用的内部数据。建议用 JSON 包起来，格式越稳定越好。</div>
+                <textarea class="textarea mono-text" id="mvuHiddenFormat" placeholder='例如：<status>{"location":"","affection":0}</status>'></textarea>
+              </div>
+              <div class="template-block">
+                <h3>安装说明 / 备注</h3>
+                <div class="field-hint">写给自己或朋友看的使用方法，例如应该把状态规则放进哪里、怎么复制状态栏。</div>
+                <textarea class="textarea" id="mvuNotes" placeholder="写给自己或朋友看的使用说明。"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="page" id="page-validator">
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>角色卡 JSON 导出 / 校验器</h2>
+                <small>把 AI 生成内容、旧角色卡或手写 JSON 检查并整理为 SillyTavern V2 结构。</small>
+              </div>
+              <div class="compact-actions">
+                <button class="btn small" id="validatorImportWizardBtn">从向导导入</button>
+                <label class="btn small" for="validatorUploadInput">上传 JSON</label>
+                <input class="file-input" id="validatorUploadInput" type="file" accept=".json,application/json" />
+              </div>
+            </div>
+            <div class="panel-body">
+              <details class="guide-box" open>
+                <summary>新手说明：这个校验器做什么</summary>
+                <div class="guide-grid">
+                  <div class="guide-item"><strong>不是内容审美评分</strong>主要检查 JSON 结构、关键字段、数组/对象格式，避免导入酒馆时因为格式出错。</div>
+                  <div class="guide-item"><strong>可以包装为 V2</strong>如果你粘贴的是普通对象，校验器会尝试整理成 <span class="kbd">spec: chara_card_v2</span> 的结构。</div>
+                  <div class="guide-item"><strong>不会强制填满字段</strong>缺失字段会提示警告，但不会阻止导出。角色卡可以之后继续完善。</div>
+                </div>
+              </details>
+
+              <div class="field">
+                <label>粘贴 / 编辑角色卡 JSON</label>
+                <textarea class="textarea mono-text" id="validatorInput" style="min-height:420px" placeholder='把角色卡 JSON 粘贴到这里。也可以从向导导入。'></textarea>
+              </div>
+              <div class="hero-actions">
+                <button class="btn primary" id="validatorCheckBtn">检查结构</button>
+                <button class="btn" id="validatorWrapBtn">包装为 V2</button>
+                <button class="btn" id="validatorAiFixBtn">让 AI 修复结构</button>
+                <button class="btn primary" id="validatorDownloadBtn">下载角色卡 JSON</button>
+                <button class="btn" data-route="package">去导出包</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>校验结果</h3>
+                <small>红色是明显问题，黄色是建议补充。</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="summary-list" id="validatorResult">
+                <div class="summary-item"><strong>等待检查</strong>粘贴 JSON 后点击“检查结构”。</div>
+              </div>
+              <div class="hr"></div>
+              <h3 style="margin-bottom:12px">结构预览</h3>
+              <div class="preview-box" id="validatorPreview" style="min-height:260px"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+
+      <section class="page" id="page-package">
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>导出包管理</h2>
+                <small>统一整理角色卡、世界书、MVU 和安装说明。注意：编辑器内容用于手动整理；AI 生成导出优先使用当前生成流程产出的工程结构。</small>
+              </div>
+              <div class="compact-actions">
+                <button class="btn small" id="packageRefreshBtn">刷新预览</button>
+                <button class="btn small primary" id="packageDownloadAllBtn">下载整包 JSON</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <details class="guide-box" open>
+                <summary>新手说明：导出包怎么用</summary>
+                <div class="guide-grid">
+                  <div class="guide-item">
+                    <strong>角色卡 JSON</strong>
+                    优先来自“导出校验器”里的 V2 结构。建议先去校验器包装并检查一次。
+                  </div>
+                  <div class="guide-item">
+                    <strong>世界书 JSON</strong>
+                    来自“世界书编辑器”。如果角色卡内嵌世界书不够完整，可以单独导入这个文件。
+                  </div>
+                  <div class="guide-item">
+                    <strong>MVU / 状态栏</strong>
+                    来自“MVU 编辑器”或状态栏生成结果。不同酒馆玩法需要按安装说明复制到对应位置。
+                  </div>
+                </div>
+              </details>
+
+              <div class="field">
+                <label>导出包名称</label>
+                <input class="input" id="packageTitleInput" placeholder="例如：冷杉玫瑰完整导出包" />
+              </div>
+              <div class="field">
+                <label>安装说明 / 给朋友看的备注</label>
+                <textarea class="textarea" id="packageGuideInput" style="min-height:150px" placeholder="例如：先导入 character-card.json，再导入 worldbook.json，状态栏规则复制到对应预设或 QR 中。"></textarea>
+              </div>
+
+              <div class="hero-actions">
+                <button class="btn" id="packageDownloadCardBtn">下载角色卡</button>
+                <button class="btn" id="packageDownloadWorldBtn">下载世界书</button>
+                <button class="btn" id="packageDownloadMvuBtn">下载 MVU</button>
+                <button class="btn" id="packageDownloadGuideBtn">下载说明</button>
+              </div>
+
+              <div class="field" style="margin-top:16px">
+                <label>整包预览</label>
+                <div class="preview-box" id="packagePreview" style="min-height:480px"></div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>来源状态</h3>
+                <small>这里显示当前可以导出的内容是否齐全。</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="summary-list" id="packageStatus"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-tags">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>标签生成框架</h2>
+              <small>分类和标签都留给你填。支持导入/导出标签库，也可以选择标签后让 AI 生成。</small>
+            </div>
+            <div class="hero-actions" style="margin:0">
+              <button class="btn small" id="tagEditModeBtn">编辑标签库</button>
+              <button class="btn small" id="tagSelectModeBtn">选择标签生成</button>
+              <button class="btn small" id="addCategoryBtn">新增分类</button>
+              <button class="btn small" id="loadExampleTagsBtn">载入示例标签库</button>
+              <button class="btn small" id="exportTagsBtn">导出标签库</button>
+              <label class="btn small" for="importTagsInput">导入标签库</label>
+              <input class="file-input" type="file" id="importTagsInput" accept=".json,application/json" />
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="guide-box" id="tagEmptyGuide">
+              <strong>新手提示：</strong>可以先创建或导入标签库；也可以跳过标签库，直接用边聊边做、向导生成或模板填写。
+            </div>
+
+            <div class="tag-layout" id="tagEditArea">
+              <aside>
+                <div class="tag-category-list" id="tagCategoryList"></div>
+              </aside>
+              <section>
+                <div id="tagEditor"></div>
+              </section>
+            </div>
+
+            <div class="hr"></div>
+
+            <section class="panel" id="tagSelectArea" style="box-shadow:none">
+              <div class="panel-header">
+                <div>
+                  <h3>标签选择生成</h3>
+                  <small>先导入/填写标签库，再选择标签，最后让 AI 整理生成。</small>
+                </div>
+                <div class="compact-actions">
+                  <select class="select" id="tagProjectMode" style="max-width:190px">
+                    <option value="single">单人</option>
+                    <option value="duo">双人</option>
+                    <option value="multi">多人</option>
+                    <option value="world">大世界</option>
+                  </select>
+                  <button class="btn small" id="clearTagSelectionsBtn">清空选择</button>
+                  <button class="btn small primary" id="generateFromTagsCharBtn">生成完整角色卡</button>
+                  <button class="btn small" id="generateFromTagsWorldBtn" hidden>生成世界书</button>
+                  <button class="btn small" id="generateFromTagsMvuBtn" hidden>生成 MVU</button>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div id="tagSelectionPanel"></div>
+                <div class="field" style="margin-top:14px">
+                  <label>AI 将收到的标签整理内容</label>
+                  <textarea class="textarea" id="selectedTagPromptPreview" readonly></textarea>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-template">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>模板填写</h2>
+              <small>你手动填，AI 可补全、优化、转角色卡 JSON。</small>
+            </div>
+            <div class="hero-actions" style="margin:0">
+              <button class="btn small" id="templateCompactBtn">紧凑 / 展开</button>
+              <button class="btn small" id="templateFillBtn">让 AI 补全</button>
+              <button class="btn small" id="templatePolishBtn">让 AI 优化</button>
+              <button class="btn small primary" id="templateJsonBtn">生成 JSON</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <details class="guide-box" open>
+              <summary>新手说明：这个模板怎么填</summary>
+              <div class="guide-grid">
+                <div class="guide-item">
+                  <strong>不用每项都填满</strong>
+                  没想法的字段可以留空，不做硬性要求。之后点“让 AI 补全”。你只需要先填最重要的身份、关系、性格、世界观。
+                </div>
+                <div class="guide-item">
+                  <strong>字段不是越长越好</strong>
+                  酒馆角色卡更重视稳定人设。每项写清楚“是什么、为什么、怎么表现”比堆形容词更有用。
+                </div>
+                <div class="guide-item">
+                  <strong>先写骨架，再让 AI 润色</strong>
+                  例如先写“旧情人、现代都市、表面温柔实际控制欲强”，再让 AI 扩写成完整设定。
+                </div>
+              </div>
+              <div class="guide-grid">
+                <div class="guide-item">
+                  <strong>推荐先填</strong>
+                  核心概念、关系、性格、背景故事、说话风格、开场气氛。
+                </div>
+                <div class="guide-item">
+                  <strong>可以后填</strong>
+                  生日、身高、服装细节、家庭成员、具体喜好。
+                </div>
+                <div class="guide-item">
+                  <strong>NSFW 字段</strong>
+                  只用于虚构成年人角色。可以留空，也可以写边界、偏好、限制和亲密互动规则。
+                </div>
+              </div>
+            </details>
+
+            <div class="guide-box">
+              <div class="field" style="margin-bottom:0">
+                <label>AI 修改要求 / 补充说明（可选）</label>
+                <div class="field-hint">
+                  这里可以写你希望 AI 怎么处理整张角色卡。比如“重点扩写背景故事”“把性格改得更病态克制”“只润色说话风格，不改基础设定”。不填也可以。
+                </div>
+                <textarea class="textarea" id="templateAiInstruction" style="min-height:92px" placeholder="可选：告诉 AI 你想修改、扩展、保留或避免改动的地方。"></textarea>
+              </div>
+            </div>
+
+            <div class="template-grid" id="templateGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-status">
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>状态栏 / MVU 生成</h2>
+                <small>第一版生成变量表、状态模板、隐藏状态块和安装说明。</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="field">
+                <label>状态栏需求</label>
+                <textarea class="textarea" id="statusInput" style="min-height:180px" placeholder="例如：想要玫瑰晨光风格，显示时间、地点、衣着、情绪、好感、欲望、当前事件。隐藏变量要用 JSON。"></textarea>
+              </div>
+              <div class="field">
+                <label class="btn" for="statusJsonUpload">上传角色卡 JSON 作为参考</label>
+                <input class="file-input" type="file" id="statusJsonUpload" accept=".json,application/json" />
+                <div class="help" id="statusUploadInfo">未上传文件。</div>
+              </div>
+              <div class="hero-actions">
+                <button class="btn primary" id="statusGenerateBtn">生成状态栏/MVU</button>
+                <button class="btn" id="statusSaveBtn">保存草稿</button>
+              </div>
+              <div class="field" style="margin-top:16px">
+                <label>生成结果，可手动修改</label>
+                <textarea class="textarea" id="statusOutput" style="min-height:420px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <aside class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>生成说明</h3>
+                <small>当前只做可用包，不承诺一键安装所有 QR/Regex。</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="summary-list">
+                <div class="summary-item"><strong>变量表</strong>字段 key、中文名、类型、初始值、更新规则。</div>
+                <div class="summary-item"><strong>隐藏状态块</strong>建议 JSON，便于模型稳定更新。</div>
+                <div class="summary-item"><strong>可见状态栏</strong>用户可读的美化展示模板。</div>
+                <div class="summary-item"><strong>安装说明</strong>后续按你的酒馆习惯继续加深。</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-projects">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>项目中心</h2>
+              <small>统一管理进行中的创作和已经生成的完整角色卡。</small>
+            </div>
+            <label class="btn small" for="projectLibraryImportInput">导入角色卡</label>
+            <input class="file-input" id="projectLibraryImportInput" type="file" accept=".json,application/json" />
+          </div>
+          <div class="panel-body">
+            <div class="tabs project-tabs">
+              <button class="tab active" data-project-view="active">进行中</button>
+              <button class="tab" data-project-view="completed">已完成</button>
+            </div>
+            <div id="projectActiveView">
+            <div class="work-grid" id="draftGrid"></div>
+            </div>
+            <div id="projectCompletedView" hidden>
+              <div class="work-grid" id="projectGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-novel">
+        <div class="novel-studio">
+          <section class="panel novel-source-panel">
+            <div class="panel-header">
+              <div>
+                <h2>小说生成人设</h2>
+                <small>上传 docx / txt，指定主角，让 AI 从小说里提取并改写成可用人设。</small>
+              </div>
+              <label class="btn small" for="novelUploadInput">上传小说</label>
+              <input class="file-input" id="novelUploadInput" type="file" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            </div>
+            <div class="panel-body">
+              <div class="form-row">
+                <div class="field">
+                  <label>主角名 / 要提取的人物</label>
+                  <input class="input" id="novelProtagonistInput" placeholder="例如：沈砚" />
+                </div>
+                <div class="field">
+                  <label>文件状态</label>
+                  <div class="novel-file-badge" id="novelFileInfo">尚未上传小说。</div>
+                </div>
+              </div>
+              <div class="field">
+                <label>追加要求</label>
+                <textarea class="textarea" id="novelRefineInput" placeholder="例如：把主角写得更有压迫感；补充外貌和说话风格；保留原著关系，不要改动背景。"></textarea>
+              </div>
+              <div class="hero-actions" style="margin:0">
+                <button class="btn primary" id="novelExtractBtn">提取草案</button>
+                <button class="btn" id="novelRefineBtn">丰满 / 修改</button>
+                <button class="btn" id="novelSendTemplateBtn">送入模板</button>
+                <button class="btn" id="novelSaveWorkBtn">保存作品</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel novel-output-panel">
+            <div class="panel-header">
+              <div>
+                <h3>人设结果</h3>
+                <small>先提取草案，再按你的追加要求生成最终版。</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <textarea class="textarea mono-text" id="novelProfileOutput" placeholder="提取结果会显示在这里，可手动编辑后保存或送入模板。"></textarea>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-image">
+        <div class="image-studio">
+          <section class="panel image-preview-panel">
+            <div class="panel-header">
+              <div><h2>角色生图</h2><small>生成卡面、预览原图，并可直接用于 PNG 角色卡。</small></div>
+              <div class="compact-actions">
+                <button class="btn small" id="imageOpenBtn" disabled>放大</button>
+                <button class="btn small" id="imageDownloadBtn" disabled>下载原图</button>
+                <button class="btn small primary" id="imageUseAsCardBtn" disabled>合并导出</button>
+              </div>
+            </div>
+            <button class="image-stage empty" id="imageStage" type="button" aria-label="查看生成图片">
+              <img id="imagePreview" alt="生成结果预览" hidden>
+              <span id="imageEmptyText">IMAGE PREVIEW<br><small>生成结果将在这里显示</small></span>
+            </button>
+          </section>
+
+          <section class="panel image-controls-panel">
+            <div class="panel-body image-control-stack">
+              <section class="image-control-section">
+                <div class="section-title"><div><h3>输出规格</h3><p>尺寸与质量是主要参数；格式和背景作为高级选项。</p></div></div>
+                <div class="image-control-grid">
+                  <div class="field"><label>尺寸</label><select class="select" id="imageSize"><option value="1024x1024">方形 1024 × 1024</option><option value="1024x1536">竖图 1024 × 1536</option><option value="1536x1024">横图 1536 × 1024</option><option value="832x1216">NAI 竖图 832 × 1216</option><option value="1216x832">NAI 横图 1216 × 832</option></select></div>
+                  <div class="field"><label>质量</label><select class="select" id="imageQuality"><option value="low">快速</option><option value="medium">标准</option><option value="high">高清</option><option value="auto">自动</option></select></div>
+                  <div class="field"><label>输出格式</label><select class="select" id="imageOutputFormat"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="webp">WebP</option></select></div>
+                  <div class="field"><label>背景</label><select class="select" id="imageBackground"><option value="auto">自动</option><option value="opaque">不透明</option><option value="transparent">透明</option></select></div>
+                </div>
+              </section>
+
+              <section class="image-control-section">
+                <div class="section-title"><div><h3>人物来源</h3><p>从已完成作品读取人物设定，也可以手动输入新的角色描述。</p></div></div>
+                <div class="image-source-row">
+                  <select class="select" id="imageSourceMode"><option value="project">已完成作品</option><option value="manual">手动输入</option></select>
+                  <select class="select" id="imageProjectSelect"></select>
+                </div>
+                <textarea class="textarea" id="imageManualDescription" placeholder="输入角色外貌、人设、服装、画面氛围等。" hidden></textarea>
+              </section>
+
+              <section class="image-control-section">
+                <div class="section-title"><div><h3>生图提示词</h3><p>只用于图片生成，不会影响角色卡、世界书或聊天助手。</p></div></div>
+                <div class="image-prompt-grid">
+                  <div class="field"><label>正面提示词</label><textarea class="textarea" id="imagePositivePrompt" placeholder="必须出现的角色外貌、构图、服装、光线与画风。"></textarea></div>
+                  <div class="field"><label>负面提示词</label><textarea class="textarea" id="imageNegativePrompt" placeholder="排除错误肢体、文字、水印、低清晰度等。"></textarea></div>
+                </div>
+              </section>
+
+              <section class="image-control-section">
+                <div class="section-title"><div><h3>生成服务</h3><p>支持 OpenAI 兼容接口与 NovelAI 图像接口。</p></div></div>
+                <div class="segmented image-provider-tabs"><button class="active" data-image-provider="openai">OpenAI 兼容</button><button data-image-provider="nai">NovelAI</button></div>
+                <div id="imageOpenAiSettings">
+                  <div class="form-row"><div class="field"><label>URL</label><input class="input" id="imageOpenAiUrl" placeholder="https://api.openai.com/v1"></div><div class="field"><label>Key</label><input class="input" id="imageOpenAiKey" type="password" placeholder="sk-..."></div></div>
+                  <div class="image-source-row"><select class="select" id="imageOpenAiModel"></select><button class="btn" id="imageFetchModelsBtn">拉取模型</button></div>
+                </div>
+                <div id="imageNaiSettings" hidden>
+                  <div class="form-row"><div class="field"><label>URL</label><input class="input" id="imageNaiUrl" placeholder="https://image.novelai.net"></div><div class="field"><label>Key / Token</label><input class="input" id="imageNaiKey" type="password" placeholder="pst-..."></div></div>
+                  <div class="field"><label>NAI 模型</label><select class="select" id="imageNaiModel"><option value="nai-diffusion-4-5-full">NAI Diffusion Anime V4.5 Full</option><option value="nai-diffusion-4-5-curated">NAI Diffusion Anime V4.5 Curated</option><option value="nai-diffusion-4-full">NAI Diffusion Anime V4 Full</option><option value="nai-diffusion-4-curated">NAI Diffusion Anime V4 Curated</option><option value="nai-diffusion-3">NAI Diffusion Anime V3</option><option value="nai-diffusion-furry-3">NAI Diffusion Furry V3</option></select></div>
+                  <details class="image-advanced"><summary>NAI 高级参数</summary><div class="image-control-grid"><div class="field"><label>步数</label><input class="input" id="imageSteps" type="number" min="1" max="50"></div><div class="field"><label>CFG</label><input class="input" id="imageScale" type="number" min="1" max="20" step="0.5"></div><div class="field"><label>采样器</label><select class="select" id="imageSampler"><option value="k_euler_ancestral">Euler Ancestral</option><option value="k_euler">Euler</option><option value="k_dpmpp_2m">DPM++ 2M</option><option value="k_dpmpp_sde">DPM++ SDE</option></select></div></div></details>
+                </div>
+                <button class="btn primary image-generate-btn" id="imageGenerateBtn">生成图片</button>
+              </section>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>我的 / 设置</h2>
+                <small>API、主题、全局预设、备份恢复。</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <h3>API 配置</h3>
+              <div class="form-row" style="margin-top:14px">
+                <div class="field">
+                  <label>API 地址</label>
+                  <input class="input" id="apiBaseUrl" placeholder="例如：https://api.openai.com/v1 或中转站 /v1" />
+                </div>
+                <div class="field">
+                  <label>API Key</label>
+                  <input class="input" id="apiKey" type="password" placeholder="sk-..." />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label>默认模型</label>
+                  <select class="select" id="apiModel"></select>
+                  <div class="help">如果拉取失败，也可以在下面手动输入模型名。</div>
+                </div>
+                <div class="field">
+                  <label>手动模型名</label>
+                  <input class="input" id="manualModel" placeholder="例如：gpt-4o-mini / claude-xxx / gemini-xxx" />
+                </div>
+              </div>
+              <div class="hero-actions">
+                <button class="btn" id="fetchModelsBtn">拉取模型</button>
+                <button class="btn primary" id="saveApiBtn">保存 API 设置</button>
+                <button class="btn" id="testApiBtn">测试连接</button>
+              </div>
+
+              <div class="hr"></div>
+
+              <h3>全局酒馆预设</h3>
+              <p class="help">导入 JSON 预设，作为所有生成模式的基础语境。</p>
+              <div class="field">
+                <label class="btn" for="presetImportInput">导入预设 JSON</label>
+                <input class="file-input" id="presetImportInput" type="file" accept=".json,application/json" />
+                <textarea class="textarea" id="globalPreset" style="min-height:130px" placeholder="导入后可在此查看和微调预设内容。"></textarea>
+              </div>
+              <label class="pill" style="width:max-content">
+                <input type="checkbox" id="presetEnabled" /> 启用全局预设
+              </label>
+              <div class="hero-actions">
+                <button class="btn primary" id="savePresetBtn">保存全局预设</button>
+              </div>
+
+              <div class="hr"></div>
+              <details class="prompt-editor-fold">
+                <summary>
+                  <span>
+                    <strong>内置提示词</strong>
+                    <small>所有 AI 调用都会读取，平时折叠，需要时展开修改。</small>
+                  </span>
+                </summary>
+                <p class="help">这是网站内置系统提示词，不是装饰文本。保存后会进入每一次 AI 调用的 system prompt。</p>
+                <div class="field">
+                  <textarea class="textarea" id="internalPromptInput" style="min-height:220px"></textarea>
+                </div>
+                <div class="hero-actions">
+                  <button class="btn primary" id="saveInternalPromptBtn">保存内置提示词</button>
+                  <button class="btn" id="resetInternalPromptBtn" type="button">恢复默认</button>
+                </div>
+              </details>
+
+              <div class="hr"></div>
+              <h3>高优先级创作提示词</h3>
+              <p class="help">此处内容会附加到每一次 AI 调用的系统指令末尾，适合长期固定的写作规则、角色卡格式与禁忌要求。</p>
+              <div class="field">
+                <textarea class="textarea" id="globalPriorityPrompt" style="min-height:220px" placeholder="例如：保持人物有真实动机；不要把设定写成条目堆砌；角色卡必须使用 SillyTavern V2/V3 兼容 JSON……"></textarea>
+              </div>
+              <button class="btn primary" id="savePriorityPromptBtn">保存高优先级提示词</button>
+
+              <div class="hr"></div>
+
+              <h3>备份与恢复</h3>
+              <div class="hero-actions">
+                <button class="btn" id="backupBtn">导出全局备份</button>
+                <label class="btn" for="restoreInput">导入备份</label>
+                <input class="file-input" id="restoreInput" type="file" accept=".json,application/json" />
+                <button class="btn" id="settingsExportTagsBtn">导出标签库</button>
+                <label class="btn" for="settingsImportTagsInput">导入标签库</label>
+                <input class="file-input" id="settingsImportTagsInput" type="file" accept=".json,application/json" />
+                <button class="btn danger" id="clearDataBtn">清空本地数据</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>主题切换</h3>
+                <small>极简、拟态、毛玻璃、银雾、雨夜与雨璃六套完整外观。</small>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="theme-grid" id="themeGrid"></div>
+              <div class="theme-bg-tool" id="themeBgTool">
+                <div class="theme-bg-preview" id="themeBgPreview"></div>
+                <div class="theme-bg-copy">
+                  <strong id="themeBgTitle">背景图片</strong>
+                  <small id="themeBgHint">毛玻璃、雨夜、雨璃支持全局背景图。</small>
+                </div>
+                <div class="theme-bg-actions">
+                  <label class="btn small" for="themeBgInput">上传背景</label>
+                  <input id="themeBgInput" type="file" accept="image/*" hidden>
+                  <button class="btn small" id="themeBgClearBtn" type="button">清除</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+  <div class="modal-mask" id="previewModal">
+    <div class="modal">
+      <div class="panel-header">
+        <div>
+          <h3 id="previewTitle">预览</h3>
+          <small id="previewSub">作品内容预览</small>
+        </div>
+        <button class="btn small" id="previewCloseBtn">关闭</button>
+      </div>
+      <div class="modal-body">
+        <pre class="modal-pre" id="previewContent"></pre>
+      </div>
+      <div class="panel-header">
+        <div class="compact-actions">
+          <button class="btn small" id="previewCopyBtn">复制内容</button>
+          <button class="btn small primary" id="previewDownloadBtn">下载 JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="chatResultModal">
+    <div class="modal chat-result-modal">
+      <div class="panel-header">
+        <div>
+          <h3>生成完成</h3>
+          <small id="chatResultMeta">请确认本次将导出的内容。</small>
+        </div>
+        <button class="btn small" id="chatResultCloseBtn">稍后处理</button>
+      </div>
+      <div class="modal-body">
+        <div class="generated-asset-grid" id="chatResultAssets"></div>
+      </div>
+      <div class="panel-header">
+        <div class="compact-actions">
+          <button class="btn small" id="chatResultPreviewBtn">查看 JSON</button>
+          <button class="btn primary" id="chatResultExportBtn">导出</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-mask image-lightbox" id="imageLightbox">
+    <button class="image-lightbox-close" id="imageLightboxClose" aria-label="关闭">×</button>
+    <img id="imageLightboxPreview" alt="原图预览">
+  </div>
+
+  <div class="modal-mask" id="characterExportModal">
+    <div class="modal export-choice-modal">
+      <div class="panel-header">
+        <div><h3>导出角色卡</h3><small id="characterExportName">选择导出格式。</small></div>
+        <button class="btn small" id="characterExportCloseBtn">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-format-grid">
+          <button class="export-format-card active" data-export-format="json"><strong>JSON</strong><span>标准角色卡数据，适合编辑和备份。</span></button>
+          <button class="export-format-card" data-export-format="png"><strong>PNG</strong><span>角色卡数据与卡面合并，可直接导入酒馆。</span></button>
+        </div>
+        <div class="export-png-options" id="characterExportPngOptions" hidden>
+          <label class="export-image-drop" for="characterExportImageInput"><strong>上传角色卡面</strong><span id="characterExportImageName">支持 PNG、JPEG、WebP</span></label>
+          <input id="characterExportImageInput" type="file" accept="image/*" hidden>
+        </div>
+      </div>
+      <div class="panel-header export-modal-footer">
+        <button class="btn primary" id="characterExportConfirmBtn">导出 JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="imageMergeModal">
+    <div class="modal image-merge-modal">
+      <div class="panel-header">
+        <div><h3>合并为 PNG 角色卡</h3><small>选择一个项目，与当前生成图片合并导出。</small></div>
+        <button class="btn small" id="imageMergeCloseBtn">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="field"><label>目标作品</label><select class="select" id="imageMergeProjectSelect"></select></div>
+        <div class="guide-box" id="imageMergeHint">已完成作品可以直接合并；进行中作品导出前会再次确认。</div>
+      </div>
+      <div class="panel-header export-modal-footer"><button class="btn primary" id="imageMergeConfirmBtn">合并并导出 PNG</button></div>
+    </div>
+  </div>
+
+
+  <section class="global-ai-panel" id="globalAiPanel">
+    <div class="global-ai-header">
+      <div>
+        <h3>创作助手</h3>
+        <small id="globalAiContextLabel">读取当前页面上下文，协助你继续创作。</small>
+      </div>
+      <button class="btn small" id="globalAiCloseBtn">收起</button>
+    </div>
+    <div class="global-ai-tools">
+      <button class="btn small" id="globalAiGuideBtn">网站怎么用</button>
+      <button class="btn small" id="globalAiSuggestBtn">分析当前页</button>
+      <button class="btn small" id="globalAiNextBtn">建议下一步</button>
+      <button class="btn small" id="globalAiSummarizeBtn">整理缺失项</button>
+      <button class="btn small danger" id="globalAiClearBtn">清空</button>
+    </div>
+    <div class="global-ai-messages" id="globalAiMessages"></div>
+    <div class="global-ai-input">
+      <textarea class="textarea" id="globalAiInput" placeholder="问我当前页面怎么继续、哪里需要补、怎么改得更适合酒馆……"></textarea>
+      <button class="btn primary" id="globalAiSendBtn">发送</button>
+    </div>
+  </section>
+  <button class="global-ai-toggle" id="globalAiToggle" title="创作助手" aria-label="打开创作助手"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v10H9l-4 3z"/><path d="M9 10h6M12 7v6M9 10h6"/></svg></button>
+
+  <nav class="bottom-nav" id="bottomNav"></nav>
+  <div class="toast" id="toast"></div>
+
+  
+
+
+  <script src="./app.js"></script>
+</body>
+</html>
